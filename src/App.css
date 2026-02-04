@@ -1,0 +1,98 @@
+/* 1. Reset e Preenchimento Total da Tela */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Garante que padding não quebre o layout */
+}
+
+body, html {
+  height: 100%;
+  width: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 2. O "Palco" (Centralização Absoluta) */
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Gradiente moderno */
+}
+
+/* 3. O Container Maximizado Visualmente */
+.container {
+  background-color: white;
+  width: 90%;          /* Responsivo para celulares */
+  max-width: 450px;    /* Largura fixa em telas grandes */
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.container:hover {
+  transform: translateY(-5px); /* Efeito flutuante ao passar o mouse */
+}
+
+/* 4. Estilização dos Elementos Internos */
+h1 {
+  margin-bottom: 25px;
+  color: #333;
+  font-size: 1.8rem;
+}
+
+.search-box {
+  display: flex;
+  flex-direction: column; /* Input em cima, botão embaixo para melhor UX */
+  gap: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #eee;
+  border-radius: 10px;
+  outline: none;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+input:focus {
+  border-color: #764ba2;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background-color: #764ba2;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #5a3782;
+}
+
+/* 5. Cartão de Resultado com Animação */
+.result-card {
+  margin-top: 25px;
+  text-align: left;
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 6px solid #764ba2;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
